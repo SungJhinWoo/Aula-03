@@ -1,0 +1,7 @@
+# IntelliJ / Java
+.idea/
+*.iml
+out/
+target/
+*.class
+.DS_Store
