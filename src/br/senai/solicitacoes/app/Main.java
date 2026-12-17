@@ -1,24 +1,38 @@
 package br.senai.solicitacoes.app;
 
+import br.senai.solicitacoes.model.Solicitante;
 import br.senai.solicitacoes.model.Solicitacao;
+import br.senai.solicitacoes.service.ServicoSolicitacao;
+import br.senai.solicitacoes.service.ServicoSolicitacaoImpl;
 
-/** Ponto de entrada do Sistema de Controle de Solicitações. */
 public class Main {
     public static void main(String[] args) {
-        Solicitacao solicitacao = new Solicitacao(
-                "Rede interna",
-                "Sem acesso à rede"
+        ServicoSolicitacao servico = new ServicoSolicitacaoImpl();
+
+        Solicitante solicitante = new Solicitante(
+                1, "Micael Josefy", "micael@sistema.com", "TI"
         );
 
-        System.out.println("=== SISTEMA DE CONTROLE DE SOLICITAÇÕES ===");
-        System.out.println("Título: " + solicitacao.getTitulo());
-        System.out.println("Descrição: " + solicitacao.getDescricao());
-        System.out.println("Status inicial: " + solicitacao.getStatus());
+        Solicitacao solicitacao = new Solicitacao(
+                1, "Computador sem acesso à rede",
+                "O computador do setor está sem conexão com a rede.",
+                solicitante
+        );
 
-        solicitacao.iniciarAtendimento();
-        System.out.println("Status após iniciar atendimento: " + solicitacao.getStatus());
+        servico.cadastrar(solicitacao);
+        System.out.println("Após cadastro:");
+        exibirSolicitacoes(servico);
 
-        solicitacao.concluirAtendimento();
-        System.out.println("Status final: " + solicitacao.getStatus());
+        servico.atender(1);
+        System.out.println("\nApós iniciar atendimento:");
+        exibirSolicitacoes(servico);
+
+        servico.concluir(1);
+        System.out.println("\nApós concluir:");
+        exibirSolicitacoes(servico);
+    }
+
+    private static void exibirSolicitacoes(ServicoSolicitacao servico) {
+        servico.listar().forEach(System.out::println);
     }
 }
